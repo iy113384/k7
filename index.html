@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <meta name="theme-color" content="#111614" />
+  <title>LAST LIGHT: 最后的信号</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="game" aria-label="LAST LIGHT 第一人称生存射击游戏">
+    <canvas id="scene" aria-label="游戏场景"></canvas>
+    <div class="vignette"></div>
+    <header class="hud top-hud">
+      <div class="brand"><span class="brand-mark">L</span><div><strong>LAST LIGHT</strong><small>最后的信号 · 生存行动</small></div></div>
+      <div class="mission"><span class="live-dot"></span>行动进行中 <b id="waveLabel">第 1 波</b></div>
+      <button id="pauseBtn" class="icon-btn" aria-label="暂停游戏">Ⅱ</button>
+    </header>
+    <section class="reticle" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></section>
+    <section class="hud objective"><span class="eyebrow">当前目标 · OPERATION SAFEHOUSE</span><strong id="objectiveText">清除附近的感染者</strong><small>消灭敌人，活到救援抵达</small></section>
+    <section class="hud stats">
+      <div class="stat health-stat"><span class="stat-icon">✚</span><div class="stat-info"><small>生命值</small><strong id="healthNum">100</strong><div class="meter"><i id="healthBar"></i></div></div></div>
+      <div class="stat ammo-stat"><span class="stat-icon">▥</span><div class="stat-info"><small>弹药 · AR-15</small><strong><span id="ammoNum">30</span><em> / 180</em></strong><div class="meter ammo-meter"><i id="ammoBar"></i></div></div></div>
+      <div class="stat kills-stat"><span class="stat-icon">✳</span><div class="stat-info"><small>已确认消灭</small><strong id="killNum">00</strong><div class="kill-note">敌情持续增加</div></div></div>
+    </section>
+    <div id="toast" class="toast" aria-live="polite"></div>
+    <div class="hit-marker" id="hitMarker">✕</div>
+    <div class="damage-flash" id="damageFlash"></div>
+    <section class="start-screen" id="startScreen"><div class="intro-card"><div class="intro-kicker"><span class="live-dot"></span> FIELD REPORT · DAY 01</div><h1>LAST<br/><i>LIGHT</i></h1><p class="intro-sub">信号还在。你也必须活下去。</p><div class="intro-divider"></div><p class="briefing">撤离点已失守，感染者正在逼近。守住阵地、管理弹药，在黑暗吞噬一切之前坚持下去。</p><div class="control-hints"><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 移动</span><span><kbd>鼠标</kbd> 瞄准</span><span><kbd>左键</kbd> 射击</span><span><kbd>R</kbd> 换弹</span></div><button id="startBtn" class="primary-btn"><span>开始行动</span><b>→</b></button><small class="mobile-hint">手机：左侧摇杆移动，拖动右侧区域瞄准，按住射击键开火。</small></div><div class="intro-coords">SECTOR 04 / GREYWOOD FOREST <span>38°14' N · 120°02' W</span></div></section>
+    <section class="end-screen hidden" id="endScreen"><div class="end-card"><span class="eyebrow">行动报告 · MISSION REPORT</span><h2 id="endTitle">信号中断</h2><p id="endText">你在黑暗中坚持了下来。</p><div class="result-grid"><div><small>消灭感染者</small><strong id="finalKills">0</strong></div><div><small>生存时间</small><strong id="finalTime">00:00</strong></div></div><button id="restartBtn" class="primary-btn"><span>再次出发</span><b>↻</b></button></div></section>
+    <div class="mobile-controls" id="mobileControls"><div class="joystick" id="joystick"><div class="joy-thumb" id="joyThumb"></div></div><button class="mobile-action reload-action" id="reloadBtn" aria-label="换弹">↻<small>换弹</small></button><button class="mobile-action fire-action" id="fireBtn" aria-label="射击">✦<small>开火</small></button></div>
+    <div class="reload-indicator hidden" id="reloadIndicator">换弹中 <span>•••</span></div>
+    <footer class="hud footer"><span><i></i> SECURE CHANNEL</span><span id="clock">00:00</span><span class="footer-right">GREYWOOD · SECTOR 04</span></footer>
+  </main>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
